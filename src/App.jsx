@@ -1,0 +1,43 @@
+import {useState} from 'react';
+
+function App() {
+
+  let colors= JSON.parse(localStorage.getItem('color'));
+  const [r, setR] = useState(colors && colors.r ? colors.r:0);
+  const [g, setG] = useState(colors && colors.g ? colors.g:0);
+  const [b, setB] = useState(colors && colors.b ? colors.b:0);
+
+  const save = () => {
+      console.log("Save");
+      localStorage.setItem('color',JSON.stringify({r,g,b}))
+  }
+  return (
+    <>
+      <h1>Color Mixer</h1>
+      <div style={{width:"200px",height:"200px",backgroundColor:'rgb('+r+','+g+','+b+')'}}></div>
+      <br />
+      <br />
+      <label htmlFor="">Red:</label>
+      <input type="range" min={0} max={255} 
+      value={r}
+      onChange={(event) =>setR(event.target.value)}/>
+      <br />
+      <br />
+      <label htmlFor="">Green:</label>
+      <input type="range" min={0} max={255}
+      value={g}
+      onChange={(event) => setG(event.target.value)}/>
+      <br />
+      <br />
+      <label htmlFor="">Blue:</label>
+      <input type="range" min={0} max={255}
+      value={b}
+      onChange={(event) => setB(event.target.value)}/>
+      <br />
+      <br />
+      <button onClick={save}>Save color config</button>
+    </>
+  )
+}
+
+export default App
